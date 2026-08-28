@@ -52,11 +52,11 @@ obvious.
 4. Now type each line below one at a time, pressing Enter after each and
    waiting for it to finish before typing the next:
 
-   npm install
-   (windows) copy .env.example .env
-   (mac/linux) cp .env.example .env
-   npm run seed
-   npm start
+   `npm install`
+  `copy .env.example .env`
+  
+   `npm run seed`
+  ` npm start`
 
 
 5. Once you see a line that says "Server running at http://localhost:3000",
