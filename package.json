@@ -1,0 +1,27 @@
+{
+    "name": "mimsan",
+    "version": "1.0.0",
+    "description": "User management + Fibonacci assessment app",
+    "main": "server.js",
+    "type": "module",
+    "engines": {
+        "node": ">=22.5.0"
+    },
+    "scripts": {
+        "start": "node server.js",
+        "dev": "nodemon server.js",
+        "seed": "node db/seed.js"
+    },
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "bcryptjs": "^2.4.3",
+        "dotenv": "^16.4.7",
+        "ejs": "^3.1.10",
+        "express": "^4.21.2",
+        "express-session": "^1.18.1"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.9"
+    }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { title: user ? 'Edit User' : 'Add User' }) %>
+<body>
+    <%- include('../partials/nav') %>
+
+    <h1><%= user ? 'Edit User' : 'Add User' %></h1>
+
+    <form action="<%= user ? `/users/${user.id}/edit` : '/users/new' %>" method="POST">
+        <label>
+            Name
+            <input type="text" name="name" value="<%= values.name || '' %>">
+        </label>
+        <% if (errors.name) { %><p class="error"><%= errors.name %></p><% } %>
+
+        <label>
+            Email
+            <input type="email" name="email" value="<%= values.email || '' %>">
+        </label>
+        <% if (errors.email) { %><p class="error"><%= errors.email %></p><% } %>
+
+        <label>
+            Password <% if (user) { %>(leave blank to keep the current password)<% } %>
+            <input type="password" name="password">
+        </label>
+        <% if (errors.password) { %><p class="error"><%= errors.password %></p><% } %>
+
+        <label>
+            Status
+            <select name="status">
+                <option value="active" <%= values.status === 'active' ? 'selected' : '' %>>Active</option>
+                <option value="inactive" <%= values.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+            </select>
+        </label>
+        <% if (errors.status) { %><p class="error"><%= errors.status %></p><% } %>
+
+        <button type="submit"><%= user ? 'Save' : 'Add User' %></button>
+    </form>
+</body>
+</html>

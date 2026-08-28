@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { title: 'Users' }) %>
+<body>
+    <%- include('../partials/nav') %>
+
+    <h1>Users</h1>
+
+    <form action="/users" method="GET" class="search-form">
+        <input type="text" name="q" value="<%= search %>" placeholder="Search by name or email">
+        <button type="submit">Search</button>
+    </form>
+
+    <p><a href="/users/new">Add User</a></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% users.forEach((user, index) => { %>
+                <tr>
+                    <td><%= pagination.offset + index + 1 %></td>
+                    <td><%= user.name %></td>
+                    <td><%= user.email %></td>
+                    <td><%= user.status %></td>
+                    <td><%= new Date(user.created_at).toLocaleDateString() %></td>
+                    <td>
+                        <a href="/users/<%= user.id %>/edit">Edit</a>
+                        <form
+                            action="/users/<%= user.id %>/delete"
+                            method="POST"
+                            class="inline-form"
+                            onsubmit="return confirm('Delete this user?')"
+                        >
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+    <p>
+        <% if (pagination.totalCount === 0) { %>
+            No records found.
+        <% } else { %>
+            Showing <%= pagination.from %>-<%= pagination.to %> of <%= pagination.totalCount %> records
+        <% } %>
+    </p>
+
+    <div class="pager">
+        <% if (pagination.currentPage > 1) { %>
+            <a href="/users?q=<%= encodeURIComponent(search) %>&page=<%= pagination.currentPage - 1 %>">Previous</a>
+        <% } %>
+        <span>Page <%= pagination.currentPage %> of <%= pagination.totalPages %></span>
+        <% if (pagination.currentPage < pagination.totalPages) { %>
+            <a href="/users?q=<%= encodeURIComponent(search) %>&page=<%= pagination.currentPage + 1 %>">Next</a>
+        <% } %>
+    </div>
+</body>
+</html>

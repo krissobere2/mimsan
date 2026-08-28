@@ -1,0 +1,15 @@
+services:
+    app:
+        build: .
+        ports:
+            - "3000:3000"
+        environment:
+            - PORT=3000
+            - SESSION_SECRET=qwertyuiop
+            - DB_PATH=/app/data/mimsan.sqlite
+        volumes:
+            - db-data:/app/data
+        command: sh -c "node db/seed.js && node server.js"
+
+volumes:
+    db-data:
